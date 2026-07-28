@@ -1,7 +1,7 @@
 # Tokorozawa Food Guide (所沢グルメガイド)
 
 친구와 편하게 한 끼 먹을 때 참고하는 도코로자와(所沢) 맛집 리스트입니다.
-라멘/소바는 제외했고, 이자카야·야키토리 / 고기·돈카츠 / 정식·일식 백반 3개 카테고리로 정리했어요.
+
 
 🔗 **Live site**: GitHub Pages 활성화 후 `https://<username>.github.io/<repo-name>/` 에서 확인 가능
 
