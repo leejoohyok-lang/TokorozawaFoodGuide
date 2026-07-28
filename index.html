@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>所沢 맛집 가이드 | Tokorozawa Food Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&family=Zen+Old+Mincho:wght@600;900&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#211D1A;
+    --panel:#2C2620;
+    --panel-2:#332C24;
+    --line:#463C30;
+    --amber:#E8A23D;
+    --amber-dim:#9C6C25;
+    --teal:#4C7A82;
+    --cream:#F3EAD8;
+    --cream-dim:#B9AC93;
+    --red:#C2543A;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse at 15% -10%, rgba(232,162,61,0.10), transparent 45%),
+      radial-gradient(ellipse at 100% 0%, rgba(76,122,130,0.12), transparent 40%),
+      var(--bg);
+    color:var(--cream);
+    font-family:'Noto Sans KR','Noto Sans JP',sans-serif;
+    line-height:1.6;
+    padding-bottom:80px;
+  }
+  .lang-jp *{ }
+  [data-jp]{display:none;}
+  .lang-jp [data-kr]{display:none;}
+  .lang-jp [data-jp]{display:inline;}
+
+  header.hero{
+    padding:56px 24px 40px;
+    max-width:760px;
+    margin:0 auto;
+    text-align:center;
+    position:relative;
+  }
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:0.35em;
+    color:var(--amber);
+    text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  h1{
+    font-family:'Noto Serif KR','Zen Old Mincho',serif;
+    font-weight:900;
+    font-size:clamp(30px,6vw,46px);
+    margin:0 0 14px;
+    color:var(--cream);
+  }
+  .lang-jp h1{font-family:'Zen Old Mincho','Noto Serif KR',serif;}
+  .sub{
+    color:var(--cream-dim);
+    font-size:15px;
+    max-width:480px;
+    margin:0 auto;
+  }
+  .lantern-row{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-top:22px;
+    opacity:0.8;
+  }
+  .lantern{
+    width:10px;height:14px;
+    background:var(--amber);
+    border-radius:50% 50% 45% 45%;
+    box-shadow:0 0 10px rgba(232,162,61,0.6);
+  }
+
+  .lang-toggle{
+    position:sticky;
+    top:12px;
+    z-index:60;
+    display:flex;
+    justify-content:center;
+    margin-bottom:-6px;
+  }
+  .lang-toggle-inner{
+    display:inline-flex;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:4px;
+    gap:2px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.35);
+  }
+  .lang-btn{
+    border:none;
+    background:transparent;
+    color:var(--cream-dim);
+    font-size:13px;
+    font-weight:700;
+    padding:8px 18px;
+    border-radius:999px;
+    cursor:pointer;
+    font-family:'Noto Sans KR',sans-serif;
+    transition:all .2s ease;
+  }
+  .lang-btn.active{
+    background:var(--amber);
+    color:#241a0a;
+  }
+
+  nav.tabs{
+    position:sticky;
+    top:64px;
+    z-index:50;
+    background:rgba(33,29,26,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+    padding:14px 16px;
+    margin-top:28px;
+  }
+  .tabs-inner{
+    max-width:920px;
+    margin:0 auto;
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    scrollbar-width:none;
+  }
+  .tabs-inner::-webkit-scrollbar{display:none;}
+  .tab-btn{
+    flex:0 0 auto;
+    border:1px solid var(--line);
+    background:var(--panel);
+    color:var(--cream-dim);
+    padding:10px 16px;
+    border-radius:12px;
+    font-size:13.5px;
+    font-weight:700;
+    cursor:pointer;
+    white-space:nowrap;
+    font-family:'Noto Sans KR',sans-serif;
+    transition:all .2s ease;
+  }
+  .tab-btn.active{
+    background:var(--amber);
+    border-color:var(--amber);
+    color:#241a0a;
+  }
+  .tab-btn .count{
+    opacity:0.65;
+    font-weight:500;
+    margin-left:4px;
+  }
+
+  main{
+    max-width:920px;
+    margin:0 auto;
+    padding:32px 16px 0;
+  }
+  .cat-section{display:none;}
+  .cat-section.active{display:block;}
+  .cat-intro{
+    margin-bottom:20px;
+    padding:0 4px;
+  }
+  .cat-intro h2{
+    font-family:'Noto Serif KR','Zen Old Mincho',serif;
+    font-size:22px;
+    margin:0 0 6px;
+    color:var(--amber);
+  }
+  .lang-jp .cat-intro h2{font-family:'Zen Old Mincho',serif;}
+  .cat-intro p{color:var(--cream-dim);font-size:13.5px;margin:0;}
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+    gap:14px;
+    margin-bottom:8px;
+  }
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:18px;
+    position:relative;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .card:hover{border-color:var(--amber-dim);transform:translateY(-2px);}
+  .card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:8px;
+    margin-bottom:10px;
+  }
+  .card h3{
+    font-size:16.5px;
+    margin:0 0 3px;
+    color:var(--cream);
+    font-weight:700;
+    line-height:1.35;
+  }
+  .card .name-jp{
+    font-size:12px;
+    color:var(--cream-dim);
+    font-family:'Noto Sans JP',sans-serif;
+  }
+  .save-btn{
+    flex:0 0 auto;
+    width:34px;height:34px;
+    border-radius:10px;
+    border:1px solid var(--line);
+    background:var(--panel-2);
+    color:var(--cream-dim);
+    font-size:16px;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:all .2s ease;
+  }
+  .save-btn.saved{
+    background:var(--red);
+    border-color:var(--red);
+    color:#fff;
+  }
+  .meta-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-bottom:10px;
+  }
+  .chip{
+    font-size:11px;
+    padding:3px 9px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    color:var(--cream-dim);
+    background:var(--panel-2);
+  }
+  .chip.area{color:var(--teal);border-color:rgba(76,122,130,0.4);}
+  .chip.budget{color:var(--amber);border-color:rgba(232,162,61,0.4);}
+  .blurb{
+    font-size:13.5px;
+    color:var(--cream-dim);
+    margin:0 0 12px;
+    min-height:38px;
+  }
+  .card a.link{
+    font-size:12.5px;
+    color:var(--amber);
+    text-decoration:none;
+    font-weight:700;
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+  }
+  .card a.link:hover{text-decoration:underline;}
+
+  footer{
+    max-width:920px;
+    margin:56px auto 0;
+    padding:24px 20px;
+    border-top:1px solid var(--line);
+    color:var(--cream-dim);
+    font-size:12.5px;
+    text-align:center;
+  }
+  footer a{color:var(--amber);}
+
+  @media (max-width:520px){
+    header.hero{padding:44px 18px 28px;}
+    nav.tabs{top:58px;}
+  }
+</style>
+</head>
+<body class="lang-jp">
+
+<div class="lang-toggle">
+  <div class="lang-toggle-inner">
+    <button class="lang-btn" id="btn-kr" onclick="setLang('kr')">한국어</button>
+    <button class="lang-btn active" id="btn-jp" onclick="setLang('jp')">日本語</button>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="eyebrow">Tokorozawa · 埼玉県</div>
+  <h1><span data-kr>도코로자와 맛집 가이드</span><span data-jp>所沢グルメガイド</span></h1>
+  <div class="lantern-row">
+    <div class="lantern"></div><div class="lantern"></div><div class="lantern"></div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="tabs-inner" id="tabs"></div>
+</nav>
+
+<main id="main"></main>
+
+<footer>
+  <span data-kr>가게 정보는 식べログ 기준으로 정리했어요. 방문 전 영업시간·정기휴무·예약 여부는 각 카드의 링크에서 최종 확인해주세요.</span>
+  <span data-jp>店舗情報は食べログを参考にまとめました。訪問前に営業時間・定休日・予約可否は各カードのリンクで最終確認してください。</span>
+</footer>
+
+<script>
+const DATA = [
+  {
+    id:"izakaya",
+    title_kr:"이자카야 · 야키토리",
+    title_jp:"居酒屋・焼き鳥",
+    desc_kr:"숯불 향 안주에 술 한잔, 편하게 수다 떨기 좋은 곳들",
+    desc_jp:"炭火の香ばしい串とお酒。気軽におしゃべりできる店",
+    icon:"🍢",
+    items:[
+      {kr:"야키토리야 스미레 도코로자와점", jp:"やきとり家 すみれ 所沢店", area:"所沢", budget:"3,000~3,999엔", blurb_kr:"114석 규모의 대형 야키토리 전문점, 단체석 넉넉", blurb_jp:"114席の大型焼き鳥専門店、団体席も広め", url:"https://y-smile.co.jp/tokorozawa"},
+      {kr:"야키토리 모츠나베 다루마 니시도코로자와 본점", jp:"焼鳥もつ鍋だるま 西所沢総本店", area:"西所沢", budget:"2,000~2,999엔", blurb_kr:"모츠나베까지 함께 즐기는 캐주얼 야키토리집", blurb_jp:"もつ鍋も一緒に楽しめるカジュアル焼き鳥店", url:"https://tabelog.com/saitama/A1106/A110601/11032890/"},
+      {kr:"야키토리 모츠나베 다루마 히가시도코로자와점", jp:"焼き鳥 もつ鍋 だるま 東所沢店", area:"東所沢", budget:"2,000~2,999엔", blurb_kr:"동일 계열, 히가시도코로자와역 근처 지점", blurb_jp:"同系列、東所沢駅近くの店舗", url:"https://tabelog.com/saitama/A1106/A110601/11058187/"},
+      {kr:"스미비쿠시야키 센쿠시야 고테사시점", jp:"炭火串焼 千串屋 小手指店", area:"小手指", budget:"4,000~4,999엔", blurb_kr:"숯불 직화 꼬치가 메인, 술과 궁합 좋은 안주 다양", blurb_jp:"炭火直火の串焼きが主役、お酒に合う一品料理も豊富", url:"https://tabelog.com/saitama/A1106/A110601/11040274/"},
+      {kr:"슈엔 아즈마야", jp:"酒縁 東家", area:"所沢", budget:"4,000~4,999엔", blurb_kr:"넓은 좌석에 안주 종류 많아 오래 앉아 있기 좋음", blurb_jp:"座席が広く、料理の種類も多いのでゆっくり過ごせる", url:"https://tabelog.com/saitama/A1106/A110601/11050999/"},
+      {kr:"키치리 도코로자와", jp:"KICHIRI 所沢", area:"所沢", budget:"3,000~3,999엔", blurb_kr:"세련된 다이닝바 감성 이자카야, 입구 분위기 좋음", blurb_jp:"おしゃれなダイニングバー系居酒屋、入口の雰囲気が良い", url:"https://tabelog.com/saitama/A1106/A110601/11040585/"},
+      {kr:"완전개별룸 이자카야 다케쿠라 도코로자와점", jp:"完全個室居酒屋 竹蔵 所沢店", area:"所沢", budget:"3,000~3,999엔", blurb_kr:"진짜 완전 개별룸이라 둘이서 편하게 대화하기 좋음", blurb_jp:"本当の完全個室なので、二人でゆっくり話せる", url:"https://tabelog.com/saitama/A1106/A110601/11064254/"},
+      {kr:"더 사카바 토콧토", jp:"THE酒場 トコット", area:"所沢・航空公園", budget:"5,000~5,999엔", blurb_kr:"평점 높은 인기 사카바, 리뷰 반응이 특히 좋은 곳", blurb_jp:"評価の高い人気酒場、口コミの反応が特に良いお店", url:"https://tabelog.com/saitama/A1106/A110601/11061154/"},
+      {kr:"다이슈사카바 레몬 도코로자와점", jp:"大衆酒場 れもん 所沢店", area:"所沢", budget:"3,000~3,999엔", blurb_kr:"가성비 좋은 대중 사카바, 부담 없이 가볍게", blurb_jp:"コスパの良い大衆酒場、気軽に立ち寄れる", url:"https://tabelog.com/saitama/A1106/A110601/11061139/"},
+      {kr:"스시 도흐로 도코로자와점", jp:"すし土風炉 所沢店", area:"所沢", budget:"4,000~4,999엔", blurb_kr:"초밥도 함께 즐길 수 있는 이자카야, 분위기 좋음", blurb_jp:"寿司も一緒に楽しめる居酒屋、雰囲気が良い", url:"https://tabelog.com/saitama/A1106/A110601/11001307/"},
+      {kr:"쇼미 도코로자와 프로페도리점", jp:"匠味 所沢プロペ通り店", area:"所沢・プロペ通り", budget:"3,000~3,999엔", blurb_kr:"역 근처 해산물 이자카야, 꼬치튀김도 인기", blurb_jp:"駅チカの海鮮居酒屋、串カツも人気", url:"https://tabelog.com/saitama/A1106/A110601/11063533/"},
+      {kr:"이자카야 톤보 신도코로자와 본점", jp:"イザカヤTOMBO 新所沢本店", area:"新所沢・航空公園", budget:"4,000~4,999엔", blurb_kr:"매장 분위기와 요리 평가 둘 다 좋은 로컬 인기점", blurb_jp:"店内の雰囲気と料理の評判どちらも良いローカル人気店", url:"https://tabelog.com/saitama/A1106/A110601/11004843/"}
+    ]
+  },
+  {
+    id:"meat",
+    title_kr:"고기 · 돈카츠",
+    title_jp:"焼肉・とんかつ",
+    desc_kr:"제대로 먹고 싶은 날, 고기로 배 채우기",
+    desc_jp:"がっつり食べたい日は、お肉でお腹いっぱいに",
+    icon:"🥩",
+    items:[
+      {kr:"히가시도코로자와 다레야키니쿠 논키", jp:"東所沢 たれ焼肉のんき", area:"東所沢", budget:"5,000~5,999엔", blurb_kr:"예약 인기 1위, 양념 갈비 맛집으로 유명", blurb_jp:"ネット予約数1位、タレ焼肉で評判の高いお店", url:"https://tabelog.com/saitama/A1106/A110601/11060722/"},
+      {kr:"야키니쿠 잇포", jp:"焼肉 一歩", area:"所沢", budget:"6,000~7,999엔", blurb_kr:"조금 더 제대로 먹고 싶을 때, 고급스러운 고기 코스", blurb_jp:"少し贅沢したい時に、上質な肉のコースが楽しめる", url:"https://tabelog.com/saitama/A1106/A110601/11065387/"},
+      {kr:"야키니쿠메이사이 후쿠주 그랑에미오 도코로자와점", jp:"焼肉名菜 福寿 グランエミオ所沢店", area:"所沢", budget:"4,000~4,999엔", blurb_kr:"역 바로 앞 쇼핑몰 안, 접근성 좋은 노포 야키니쿠", blurb_jp:"駅前モール内、アクセス抜群の老舗焼肉店", url:"https://tabelog.com/saitama/A1106/A110601/11053104/"},
+      {kr:"갓텐카루비 에미테라스 도코로자와점", jp:"がってんカルビ エミテラス所沢店", area:"所沢", budget:"3,000~3,999엔", blurb_kr:"합리적인 가격대의 캐주얼 야키니쿠 체인", blurb_jp:"リーズナブルなカジュアル焼肉チェーン", url:"https://tabelog.com/saitama/A1106/A110601/11063227/"},
+      {kr:"야키니쿠 니쿠로자와", jp:"焼肉 ニクロザワ", area:"新所沢", budget:"5,000~5,999엔", blurb_kr:"리뷰 수가 압도적으로 많은 신도코로자와 인기점", blurb_jp:"口コミ数が圧倒的に多い新所沢の人気店", url:"https://tabelog.com/saitama/A1106/A110601/11051809/"},
+      {kr:"스미비야키니쿠 웃싯시", jp:"炭火焼肉 うっしっしっ", area:"所沢", budget:"3,000~3,999엔", blurb_kr:"숯불 직화 야키니쿠, 소고기 맛 좋다는 평이 많음", blurb_jp:"炭火直火の焼肉、牛肉が美味しいと評判", url:"https://tabelog.com/saitama/A1106/A110601/11001421/"},
+      {kr:"치치부야키니쿠호르몬사카바 마루스케 사야마가오카점", jp:"秩父焼肉ホルモン酒場まる助 狭山ヶ丘店", area:"狭山ケ丘", budget:"3,000~3,999엔", blurb_kr:"호르몬(내장구이) 전문, 술자리용으로도 딱", blurb_jp:"ホルモン専門、飲み会にもぴったり", url:"https://tabelog.com/saitama/A1106/A110601/11065649/"},
+      {kr:"고테사시야키니쿠호르몬 다케다", jp:"小手指焼肉ホルモンたけ田", area:"小手指", budget:"3,000~3,999엔", blurb_kr:"동네 단골 많은 로컬 호르몬 야키니쿠집", blurb_jp:"地元の常連が多いローカルホルモン焼肉店", url:"https://tabelog.com/saitama/A1106/A110601/11063125/"},
+      {kr:"야키니쿠 시키준", jp:"焼肉 四季順", area:"航空公園", budget:"3,000~3,999엔", blurb_kr:"항공공원역 근처, 비교적 한적하게 즐기기 좋음", blurb_jp:"航空公園駅近く、比較的落ち着いて楽しめる", url:"https://tabelog.com/saitama/A1106/A110601/11066753/"},
+      {kr:"도쿠다이몬", jp:"徳大門", area:"新所沢", budget:"3,000~3,999엔", blurb_kr:"고기 정식 메뉴도 있어 가볍게 들르기도 좋음", blurb_jp:"焼肉定食メニューもあり、気軽に立ち寄れる", url:"https://tabelog.com/saitama/A1106/A110601/11001549/"},
+      {kr:"돈카츠 무사시노", jp:"とんかつ むさし乃", area:"東所沢", budget:"2,000~2,999엔", blurb_kr:"두꺼운 커틀릿 고집하는 돈카츠 전문점", blurb_jp:"厚切りカツにこだわるとんかつ専門店", url:"https://tabelog.com/saitama/A1106/A110601/11063771/"},
+      {kr:"돈카츠 츠카사", jp:"とんかつ司", area:"新所沢・航空公園", budget:"1,000~1,999엔", blurb_kr:"평점 3.4대의 도코로자와 돈카츠 대표 맛집", blurb_jp:"評価3.4台、所沢を代表するとんかつの人気店", url:"https://tabelog.com/saitama/A1106/A110601/11002799/"}
+    ]
+  },
+  {
+    id:"teishoku",
+    title_kr:"정식 · 일식 백반",
+    title_jp:"定食・食堂",
+    desc_kr:"가볍고 편하게, 밥이 당길 때",
+    desc_jp:"軽くてほっとする、ご飯が食べたい時に",
+    icon:"🍚",
+    items:[
+      {kr:"데이쇼쿠야", jp:"定食や", area:"東所沢", budget:"1,000~1,999엔", blurb_kr:"평점 3.47, 리뷰 4,700개 이상의 도코로자와 정식 최상위권", blurb_jp:"評価3.47、口コミ4,700件超の所沢定食トップクラス", url:"https://tabelog.com/saitama/A1106/A110601/11021750/"},
+      {kr:"쿠루마", jp:"くるま", area:"所沢", budget:"1,000~1,999엔", blurb_kr:"메뉴 폭이 넓은 동네 정식집, 밤엔 가벼운 술자리도 가능", blurb_jp:"メニュー幅の広い町の定食屋、夜は軽い一杯も可", url:"https://tabelog.com/saitama/A1106/A110601/11005542/"},
+      {kr:"고코쿠 에미테라스 도코로자와점", jp:"五穀 エミテラス所沢店", area:"所沢", budget:"1,000~1,999엔", blurb_kr:"가마솥밥이 포인트인 깔끔한 일식 정식집", blurb_jp:"釜炊きご飯が自慢の、こざっぱりした和食定食店", url:"https://tabelog.com/saitama/A1106/A110601/11063641/"},
+      {kr:"쇼쿠도 스케로쿠야", jp:"食堂 助六屋", area:"西武園・多摩湖", budget:"1,000~1,999엔", blurb_kr:"세이부엔 근처, 정겨운 분위기의 오래된 식당", blurb_jp:"西武園近く、昔ながらの雰囲気が残る食堂", url:"https://tabelog.com/saitama/A1106/A110601/11054982/"},
+      {kr:"교자노 야마자키", jp:"ギョウザのやまざき", area:"新所沢", budget:"1,000엔 미만", blurb_kr:"교자(만두) 전문, 가볍게 한 잔 곁들이기 좋은 분위기", blurb_jp:"餃子専門、軽く一杯合わせるのにちょうど良い雰囲気", url:"https://tabelog.com/saitama/A1106/A110601/11055317/"}
+    ]
+  }
+];
+
+const LABELS = {
+  save_kr:"가보고 싶어요", save_jp:"行きたい",
+  link_kr:"자세히 보기 →", link_jp:"詳細を見る →"
+};
+
+let currentTab = DATA[0].id;
+let lang = 'jp';
+let saved = {};
+try{ saved = JSON.parse(localStorage.getItem('tokorozawa_saved')||'{}'); }catch(e){ saved = {}; }
+
+function persist(){
+  try{ localStorage.setItem('tokorozawa_saved', JSON.stringify(saved)); }catch(e){}
+}
+
+function setLang(l){
+  lang = l;
+  document.body.classList.toggle('lang-jp', l==='jp');
+  document.getElementById('btn-kr').classList.toggle('active', l==='kr');
+  document.getElementById('btn-jp').classList.toggle('active', l==='jp');
+  render();
+}
+
+function toggleSave(key){
+  saved[key] = !saved[key];
+  persist();
+  render();
+}
+
+function renderTabs(){
+  const tabs = document.getElementById('tabs');
+  tabs.innerHTML = DATA.map(cat => {
+    const title = lang==='kr' ? cat.title_kr : cat.title_jp;
+    const active = cat.id === currentTab ? 'active' : '';
+    return `<button class="tab-btn ${active}" onclick="selectTab('${cat.id}')">${cat.icon} ${title}<span class="count">${cat.items.length}</span></button>`;
+  }).join('');
+}
+
+function selectTab(id){
+  currentTab = id;
+  render();
+}
+
+function render(){
+  renderTabs();
+  const main = document.getElementById('main');
+  main.innerHTML = DATA.map(cat => {
+    const active = cat.id === currentTab ? 'active' : '';
+    const desc = lang==='kr' ? cat.desc_kr : cat.desc_jp;
+    const title = lang==='kr' ? cat.title_kr : cat.title_jp;
+    const cards = cat.items.map((item, idx) => {
+      const key = cat.id + '-' + idx;
+      const isSaved = saved[key] ? 'saved' : '';
+      const heart = saved[key] ? '♥' : '♡';
+      const name = lang==='kr' ? item.kr : item.jp;
+      const subname = lang==='kr' ? item.jp : item.kr;
+      const blurb = lang==='kr' ? item.blurb_kr : item.blurb_jp;
+      const saveLabel = lang==='kr' ? LABELS.save_kr : LABELS.save_jp;
+      const linkLabel = lang==='kr' ? LABELS.link_kr : LABELS.link_jp;
+      return `
+        <div class="card">
+          <div class="card-top">
+            <div>
+              <h3>${name}</h3>
+              <div class="name-jp">${subname}</div>
+            </div>
+            <button class="save-btn ${isSaved}" title="${saveLabel}" onclick="toggleSave('${key}')">${heart}</button>
+          </div>
+          <div class="meta-row">
+            <span class="chip area">📍 ${item.area}</span>
+            <span class="chip budget">💴 ${item.budget}</span>
+          </div>
+          <p class="blurb">${blurb}</p>
+          <a class="link" href="${item.url}" target="_blank" rel="noopener">${linkLabel}</a>
+        </div>`;
+    }).join('');
+    return `
+      <section class="cat-section ${active}">
+        <div class="cat-intro">
+          <h2>${cat.icon} ${title}</h2>
+          <p>${desc}</p>
+        </div>
+        <div class="grid">${cards}</div>
+      </section>`;
+  }).join('');
+}
+
+render();
+</script>
+</body>
+</html>
