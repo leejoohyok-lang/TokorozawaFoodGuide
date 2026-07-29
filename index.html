@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>所沢 맛집 가이드 | Tokorozawa Food Guide</title>
+<title>あいか専用 所沢 맛집 가이드 | Tokorozawa Food Guide</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&family=Zen+Old+Mincho:wght@600;900&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -288,7 +288,7 @@
 
 <header class="hero">
   <div class="eyebrow">Tokorozawa · 埼玉県</div>
-  <h1><span data-kr>도코로자와 맛집 가이드</span><span data-jp>所沢グルメガイド</span></h1>
+  <h1><span data-kr>あいか 전용 도코로자와 맛집 가이드</span><span data-jp>あいか専用 所沢グルメガイド</span></h1>
   <div class="lantern-row">
     <div class="lantern"></div><div class="lantern"></div><div class="lantern"></div>
   </div>
@@ -324,7 +324,6 @@ const DATA = [
       {kr:"완전개별룸 이자카야 다케쿠라 도코로자와점", jp:"完全個室居酒屋 竹蔵 所沢店", area:"所沢", budget:"3,000~3,999엔", blurb_kr:"진짜 완전 개별룸이라 둘이서 편하게 대화하기 좋음", blurb_jp:"本当の完全個室なので、二人でゆっくり話せる", url:"https://tabelog.com/saitama/A1106/A110601/11064254/"},
       {kr:"더 사카바 토콧토", jp:"THE酒場 トコット", area:"所沢・航空公園", budget:"5,000~5,999엔", blurb_kr:"평점 높은 인기 사카바, 리뷰 반응이 특히 좋은 곳", blurb_jp:"評価の高い人気酒場、口コミの反応が特に良いお店", url:"https://tabelog.com/saitama/A1106/A110601/11061154/"},
       {kr:"다이슈사카바 레몬 도코로자와점", jp:"大衆酒場 れもん 所沢店", area:"所沢", budget:"3,000~3,999엔", blurb_kr:"가성비 좋은 대중 사카바, 부담 없이 가볍게", blurb_jp:"コスパの良い大衆酒場、気軽に立ち寄れる", url:"https://tabelog.com/saitama/A1106/A110601/11061139/"},
-      {kr:"스시 도흐로 도코로자와점", jp:"すし土風炉 所沢店", area:"所沢", budget:"4,000~4,999엔", blurb_kr:"초밥도 함께 즐길 수 있는 이자카야, 분위기 좋음", blurb_jp:"寿司も一緒に楽しめる居酒屋、雰囲気が良い", url:"https://tabelog.com/saitama/A1106/A110601/11001307/"},
       {kr:"쇼미 도코로자와 프로페도리점", jp:"匠味 所沢プロペ通り店", area:"所沢・プロペ通り", budget:"3,000~3,999엔", blurb_kr:"역 근처 해산물 이자카야, 꼬치튀김도 인기", blurb_jp:"駅チカの海鮮居酒屋、串カツも人気", url:"https://tabelog.com/saitama/A1106/A110601/11063533/"},
       {kr:"이자카야 톤보 신도코로자와 본점", jp:"イザカヤTOMBO 新所沢本店", area:"新所沢・航空公園", budget:"4,000~4,999엔", blurb_kr:"매장 분위기와 요리 평가 둘 다 좋은 로컬 인기점", blurb_jp:"店内の雰囲気と料理の評判どちらも良いローカル人気店", url:"https://tabelog.com/saitama/A1106/A110601/11004843/"}
     ]
@@ -349,6 +348,43 @@ const DATA = [
       {kr:"도쿠다이몬", jp:"徳大門", area:"新所沢", budget:"3,000~3,999엔", blurb_kr:"고기 정식 메뉴도 있어 가볍게 들르기도 좋음", blurb_jp:"焼肉定食メニューもあり、気軽に立ち寄れる", url:"https://tabelog.com/saitama/A1106/A110601/11001549/"},
       {kr:"돈카츠 무사시노", jp:"とんかつ むさし乃", area:"東所沢", budget:"2,000~2,999엔", blurb_kr:"두꺼운 커틀릿 고집하는 돈카츠 전문점", blurb_jp:"厚切りカツにこだわるとんかつ専門店", url:"https://tabelog.com/saitama/A1106/A110601/11063771/"},
       {kr:"돈카츠 츠카사", jp:"とんかつ司", area:"新所沢・航空公園", budget:"1,000~1,999엔", blurb_kr:"평점 3.4대의 도코로자와 돈카츠 대표 맛집", blurb_jp:"評価3.4台、所沢を代表するとんかつの人気店", url:"https://tabelog.com/saitama/A1106/A110601/11002799/"}
+    ]
+  },
+  {
+    id:"sushi",
+    title_kr:"스시 · 해산물",
+    title_jp:"寿司・海鮮",
+    desc_kr:"신선한 초밥에 사케 한잔, 특별한 기분 내고 싶을 때",
+    desc_jp:"新鮮な寿司と日本酒で、ちょっと特別な気分に",
+    icon:"🍣",
+    items:[
+      {kr:"스시 도흐로 도코로자와점", jp:"すし土風炉 所沢店", area:"所沢", budget:"4,000~4,999엔", blurb_kr:"초밥과 이자카야 메뉴를 함께 즐기는 캐주얼 스시집", blurb_jp:"寿司と居酒屋メニューを一緒に楽しめるカジュアルなお店", url:"https://tabelog.com/saitama/A1106/A110601/11001307/"},
+      {kr:"사카나야 도조 도코로자와역앞점", jp:"さかなや道場 所沢駅前店", area:"所沢", budget:"3,000~3,999엔", blurb_kr:"개별룸 완비, 신선한 사시미 정식이 인기", blurb_jp:"個室完備、新鮮な刺身定食が人気", url:"https://tabelog.com/saitama/A1106/A110601/11005048/"},
+      {kr:"야다이즈시 고테사시역 기타구치초", jp:"や台ずし 小手指駅北口町", area:"小手指", budget:"3,000~3,999엔", blurb_kr:"장인이 쥐는 스시가 저렴하게, 이자카야처럼 편하게", blurb_jp:"職人が握る寿司が手頃な価格、居酒屋感覚で楽しめる", url:"https://tabelog.com/saitama/A1106/A110601/11034124/"},
+      {kr:"야다이즈시 사야마가오카역 니시구치초", jp:"や台ずし 狭山ヶ丘駅西口町", area:"狭山ケ丘", budget:"3,000~3,999엔", blurb_kr:"역 바로 앞, 포장마차 감성의 스시 이자카야", blurb_jp:"駅前すぐ、屋台感覚の寿司居酒屋", url:"https://tabelog.com/saitama/A1106/A110601/11048435/"},
+      {kr:"야다이즈시 신도코로자와역 니시구치초", jp:"や台ずし 新所沢駅西口町", area:"新所沢", budget:"3,000~3,999엔", blurb_kr:"동일 계열, 낮술·이른 저녁에도 부담 없이", blurb_jp:"同系列、昼呑みや早い時間の一杯にも気軽に", url:"https://tabelog.com/saitama/A1106/A110601/11036398/"},
+      {kr:"스시도코로 쿠쥬쿠 세이부도코로자와점", jp:"鮨処 九十九 西武所沢店", area:"所沢", budget:"4,000~4,999엔", blurb_kr:"도코로자와역 도보 1분, 편하게 갈 수 있는 스시집", blurb_jp:"所沢駅徒歩1分、気軽に立ち寄れるお寿司屋さん", url:"https://tabelog.com/saitama/A1106/A110601/11011104/"},
+      {kr:"스시캇포 야나기", jp:"寿司割烹 やなぎ", area:"新所沢", budget:"6,000~7,999엔", blurb_kr:"제대로 된 스시 코스, 조금 특별한 자리에 어울림", blurb_jp:"本格的な寿司コース、少し特別な席にぴったり", url:"https://tabelog.com/saitama/A1106/A110601/11000985/"},
+      {kr:"모리즈시 신도코로자와점", jp:"盛寿司 新所沢店", area:"新所沢", budget:"4,000~4,999엔", blurb_kr:"동네 단골 많은 노포 스시집, 배달로도 인기", blurb_jp:"地元で人気の老舗寿司店、出前でも評判", url:"https://tabelog.com/saitama/A1106/A110601/11006061/"}
+    ]
+  },
+  {
+    id:"italian",
+    title_kr:"이탈리안 · 파스타",
+    title_jp:"イタリアン・パスタ",
+    desc_kr:"고기·초밥 말고 다른 게 당길 때, 와인 한잔과 함께",
+    desc_jp:"焼肉や寿司の気分じゃない時に、ワインと一緒に",
+    icon:"🍝",
+    items:[
+      {kr:"나마하무 젠", jp:"生ハム ZEN", area:"所沢", budget:"6,000~7,999엔", blurb_kr:"생햄 전문 이탈리안, 평점 3.53의 인기점", blurb_jp:"生ハム専門イタリアン、評価3.53の人気店", url:"https://tabelog.com/saitama/A1106/A110601/11041063/"},
+      {kr:"토콧토 킷친", jp:"tocottoキッチン", area:"所沢", budget:"5,000~5,999엔", blurb_kr:"아늑한 분위기의 캐주얼 이탈리안", blurb_jp:"アットホームな雰囲気のカジュアルイタリアン", url:"https://tabelog.com/saitama/A1106/A110601/11045635/"},
+      {kr:"도코로자와 개별룸 이탈리안 칸티나", jp:"所沢の個室イタリアン キャンティーナ", area:"所沢", budget:"4,000~4,999엔", blurb_kr:"와인과 함께 가볍게 한잔하기 좋은 개별룸 이탈리안", blurb_jp:"ワインと軽く一杯楽しめる個室イタリアン", url:"https://tabelog.com/saitama/A1106/A110601/11041572/"},
+      {kr:"나츄르", jp:"ナチュール", area:"西武球場前", budget:"3,000~3,999엔", blurb_kr:"도코로자와에서 손꼽히는 인기 이탈리안 레스토랑", blurb_jp:"所沢で指折りの人気イタリアンレストラン", url:"https://tabelog.com/saitama/A1106/A110601/11029384/"},
+      {kr:"도코로자와 페니레인", jp:"所沢 PENNY LANE", area:"所沢", budget:"5,000~5,999엔", blurb_kr:"리뷰 반응 좋은 아늑한 이탈리안 다이닝", blurb_jp:"口コミ評価の良い落ち着いたイタリアンダイニング", url:"https://tabelog.com/saitama/A1106/A110601/11060237/"},
+      {kr:"트라토리아 델피노", jp:"トラットリア デルフィーノ", area:"新所沢・航空公園", budget:"3,000~3,999엔", blurb_kr:"동네에서 오래 사랑받은 캐주얼 트라토리아", blurb_jp:"地元で長く愛されるカジュアルなトラットリア", url:"https://tabelog.com/saitama/A1106/A110601/11003310/"},
+      {kr:"오가닉 이탈리안 모치", jp:"オーガニックイタリアン mochi", area:"小手指", budget:"5,000~5,999엔", blurb_kr:"유기농 식재료 중심의 신생 이탈리안", blurb_jp:"オーガニック食材にこだわる新しいイタリアン", url:"https://tabelog.com/saitama/A1106/A110601/11062113/"},
+      {kr:"사쿠라 다이너", jp:"SACULA DINER", area:"東所沢", budget:"5,000~5,999엔", blurb_kr:"책과 함께 식사하는 북 레스토랑 콘셉트", blurb_jp:"本と食事を楽しむ「ブックレストラン」コンセプト", url:"https://tabelog.com/saitama/A1106/A110601/11053534/"},
+      {kr:"트론코네", jp:"TRONCONE", area:"新所沢", budget:"6,000~7,999엔", blurb_kr:"내추럴 와인 애호가에게 특히 인기", blurb_jp:"ナチュラルワイン好きに特に人気", url:"https://tabelog.com/saitama/A1106/A110601/11046384/"}
     ]
   },
   {
