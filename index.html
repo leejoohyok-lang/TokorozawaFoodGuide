@@ -126,11 +126,10 @@
     max-width:920px;
     margin:0 auto;
     display:flex;
+    flex-wrap:wrap;
     gap:8px;
-    overflow-x:auto;
-    scrollbar-width:none;
+    justify-content:center;
   }
-  .tabs-inner::-webkit-scrollbar{display:none;}
   .tab-btn{
     flex:0 0 auto;
     border:1px solid var(--line);
@@ -288,7 +287,7 @@
 
 <header class="hero">
   <div class="eyebrow">Tokorozawa · 埼玉県</div>
-  <h1><span data-kr>あいか 전용 도코로자와 맛집 가이드</span><span data-jp>あいか専用 所沢グルメガイド</span></h1>
+  <h1><span data-kr>あいか 전용<br>도코로자와 맛집 가이드</span><span data-jp>あいか専用<br>所沢グルメガイド</span></h1>
   <div class="lantern-row">
     <div class="lantern"></div><div class="lantern"></div><div class="lantern"></div>
   </div>
